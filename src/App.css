@@ -1,0 +1,37 @@
+* { box-sizing: border-box; }
+
+:root {
+  --content-max-width: 1200px;
+  --content-gutter: 24px;
+}
+
+.content-container {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding-inline: var(--content-gutter);
+  box-sizing: border-box;
+}
+
+.app-shell {
+  width: 100%;
+  min-height: 100vh;
+  background: #0c2a34;
+  overflow-x: clip;
+}
+
+.app-shell > section {
+  scroll-margin-top: 56px;
+}
+
+@media (max-width: 760px) {
+  :root { --content-gutter: 18px; }
+}
+
+@media (max-width: 599px) {
+  :root { --content-gutter: 16px; }
+}
+
+@media (max-width: 880px) {
+  .app-shell > section { scroll-margin-top: 58px; }
+}

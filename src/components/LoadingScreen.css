@@ -1,0 +1,68 @@
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #0c2b35;
+  animation: loading-screen-exit 1.65s ease forwards;
+}
+
+.loading-logo {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+
+.loading-logo svg {
+  width: 180px;
+  height: 180px;
+  overflow: visible;
+}
+
+.loading-ring {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  opacity: 0;
+  transform-origin: center;
+  transform: scale(.72) translateY(-8px);
+  animation: ring-assemble 1.15s cubic-bezier(.22,.75,.25,1) forwards;
+  animation-delay: calc(var(--ring-index) * 90ms);
+}
+
+.loading-wordmark {
+  color: #c77d80;
+  font-family: "Arial Narrow", Arial, sans-serif;
+  font-size: 38px;
+  line-height: 1;
+  letter-spacing: 12px;
+  opacity: 0;
+  animation: wordmark-reveal .8s ease 850ms forwards;
+}
+
+@keyframes ring-assemble {
+  to {
+    stroke-dashoffset: 0;
+    opacity: .9;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes wordmark-reveal {
+  to { opacity: 1; letter-spacing: 2px; }
+}
+
+@keyframes loading-screen-exit {
+  0%, 78% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+@media (max-width: 599px) {
+  .loading-logo svg { width: 140px; height: 140px; }
+  .loading-wordmark { font-size: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-screen { animation-duration: .2s; }
+  .loading-ring, .loading-wordmark { animation-duration: .2s; animation-delay: 0s; }
+}

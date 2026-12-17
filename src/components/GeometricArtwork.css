@@ -1,0 +1,32 @@
+.geometric-artwork {
+  position: absolute;
+  width: 760px;
+  height: 700px;
+  right: -30px;
+  bottom: -22px;
+  overflow: visible;
+}
+
+.art-float-a { animation: float-a 12s ease-in-out infinite alternate; }
+.art-float-b { animation: float-b 15s ease-in-out infinite alternate; }
+.art-float-c { animation: float-c 14s ease-in-out infinite alternate; }
+.art-float-d { animation: float-d 17s ease-in-out infinite alternate; }
+.art-float-e, .art-float-f, .art-float-g, .art-float-h { animation: float-a 18s ease-in-out infinite alternate-reverse; }
+
+@keyframes float-a { to { transform: translate(3px, -5px); } }
+@keyframes float-b { to { transform: translate(-4px, 3px); } }
+@keyframes float-c { to { transform: translate(5px, 2px); } }
+@keyframes float-d { to { transform: translate(-3px, -4px); } }
+
+@media (max-width: 1100px) {
+  .geometric-artwork { width: 690px; height: 630px; right: -70px; }
+}
+
+@media (max-width: 760px) {
+  .geometric-artwork { width: 620px; height: 570px; right: -250px; bottom: -55px; opacity: .78; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art-float-a, .art-float-b, .art-float-c, .art-float-d,
+  .art-float-e, .art-float-f, .art-float-g, .art-float-h { animation: none; }
+}
